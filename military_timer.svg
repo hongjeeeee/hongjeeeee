@@ -1,56 +1,107 @@
-<svg width="560" height="190" viewBox="0 0 560 190" xmlns="http://www.w3.org/2000/svg">
+<svg width="304" height="72" viewBox="0 0 304 72" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0b192c" />
-      <stop offset="100%" stop-color="#112a4d" />
-    </linearGradient>
-    <linearGradient id="barGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#38bdf8" />
-      <stop offset="100%" stop-color="#60a5fa" />
-    </linearGradient>
+    <clipPath id="slotClip">
+      <rect x="0" y="0" width="40" height="72" />
+    </clipPath>
   </defs>
-
-  <rect x="1" y="1" width="558" height="188" rx="16" fill="url(#bgGrad)" stroke="#1e3a5f" stroke-width="2" />
-
-  <!-- 헤더 -->
-  <path d="M32 32 L50 26 L44 41 L40 35 Z" fill="#38bdf8" />
-  <text x="60" y="38" fill="#94a3b8" font-size="14" font-weight="600"
-        font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif">
-    ROKAF · 공군 전역일 타이머
-  </text>
-
-  <rect x="448" y="20" width="80" height="26" rx="13" fill="#1e3a5f" />
-  <text x="488" y="37" fill="#7dd3fc" font-size="12" font-weight="600" text-anchor="middle"
-        font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif">
-    입대 예정
-  </text>
-
-  <!-- 메인 D-Day & 날짜 -->
-  <text x="32" y="96" fill="#f8fafc" font-size="40" font-weight="800"
-        font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif">
-    입대 D-4
-  </text>
-
-  <text x="528" y="76" fill="#e2e8f0" font-size="15" font-weight="700" text-anchor="end"
-        font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif">
-    전역일 2028.09.20 (수)
-  </text>
-  <text x="528" y="97" fill="#94a3b8" font-size="12" text-anchor="end"
-        font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif">
-    입대일 2026.12.21 (월) · 21개월
-  </text>
-
-  <!-- 복무율 프로그레스 바 -->
-  <rect x="32" y="124" width="496" height="12" rx="6" fill="#1e293b" />
-  
-
-  <!-- 하단 정보 -->
-  <text x="32" y="162" fill="#cbd5e1" font-size="12"
-        font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif">
-    전역까지 643일 · 총 복무 640일 · 2026.12.17 기준
-  </text>
-  <text x="528" y="162" fill="#38bdf8" font-size="13" font-weight="700" text-anchor="end"
-        font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif">
-    0.00%
-  </text>
+  <style>
+    .digit {
+      font-family: ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Monaco, Consolas, monospace;
+      font-size: 56px;
+      font-weight: 700;
+      fill: #1f2328;
+      user-select: none;
+    }
+    @media (prefers-color-scheme: dark) {
+      .digit {
+        fill: #e6edf3;
+      }
+    }
+    @keyframes roll10 {
+      from { transform: translateY(0px); }
+      to { transform: translateY(-720px); }
+    }
+    @keyframes roll6 {
+      from { transform: translateY(0px); }
+      to { transform: translateY(-432px); }
+    }
+  </style>
+  <g transform="translate(12, 0)" clip-path="url(#slotClip)">
+    <g style="animation: roll10 360000s steps(10, end) -71929s infinite;">
+      <text x="20.0" y="56" text-anchor="middle" class="digit">9</text>
+      <text x="20.0" y="128" text-anchor="middle" class="digit">8</text>
+      <text x="20.0" y="200" text-anchor="middle" class="digit">7</text>
+      <text x="20.0" y="272" text-anchor="middle" class="digit">6</text>
+      <text x="20.0" y="344" text-anchor="middle" class="digit">5</text>
+      <text x="20.0" y="416" text-anchor="middle" class="digit">4</text>
+      <text x="20.0" y="488" text-anchor="middle" class="digit">3</text>
+      <text x="20.0" y="560" text-anchor="middle" class="digit">2</text>
+      <text x="20.0" y="632" text-anchor="middle" class="digit">1</text>
+      <text x="20.0" y="704" text-anchor="middle" class="digit">0</text>
+    </g>
+  </g>
+  <g transform="translate(52, 0)" clip-path="url(#slotClip)">
+    <g style="animation: roll10 36000s steps(10, end) -35929s infinite;">
+      <text x="20.0" y="56" text-anchor="middle" class="digit">9</text>
+      <text x="20.0" y="128" text-anchor="middle" class="digit">8</text>
+      <text x="20.0" y="200" text-anchor="middle" class="digit">7</text>
+      <text x="20.0" y="272" text-anchor="middle" class="digit">6</text>
+      <text x="20.0" y="344" text-anchor="middle" class="digit">5</text>
+      <text x="20.0" y="416" text-anchor="middle" class="digit">4</text>
+      <text x="20.0" y="488" text-anchor="middle" class="digit">3</text>
+      <text x="20.0" y="560" text-anchor="middle" class="digit">2</text>
+      <text x="20.0" y="632" text-anchor="middle" class="digit">1</text>
+      <text x="20.0" y="704" text-anchor="middle" class="digit">0</text>
+    </g>
+  </g>
+  <text x="102.0" y="53" text-anchor="middle" class="digit">:</text>
+  <g transform="translate(112, 0)" clip-path="url(#slotClip)">
+    <g style="animation: roll6 3600s steps(6, end) -3529s infinite;">
+      <text x="20.0" y="56" text-anchor="middle" class="digit">5</text>
+      <text x="20.0" y="128" text-anchor="middle" class="digit">4</text>
+      <text x="20.0" y="200" text-anchor="middle" class="digit">3</text>
+      <text x="20.0" y="272" text-anchor="middle" class="digit">2</text>
+      <text x="20.0" y="344" text-anchor="middle" class="digit">1</text>
+      <text x="20.0" y="416" text-anchor="middle" class="digit">0</text>
+    </g>
+  </g>
+  <g transform="translate(152, 0)" clip-path="url(#slotClip)">
+    <g style="animation: roll10 600s steps(10, end) -529s infinite;">
+      <text x="20.0" y="56" text-anchor="middle" class="digit">9</text>
+      <text x="20.0" y="128" text-anchor="middle" class="digit">8</text>
+      <text x="20.0" y="200" text-anchor="middle" class="digit">7</text>
+      <text x="20.0" y="272" text-anchor="middle" class="digit">6</text>
+      <text x="20.0" y="344" text-anchor="middle" class="digit">5</text>
+      <text x="20.0" y="416" text-anchor="middle" class="digit">4</text>
+      <text x="20.0" y="488" text-anchor="middle" class="digit">3</text>
+      <text x="20.0" y="560" text-anchor="middle" class="digit">2</text>
+      <text x="20.0" y="632" text-anchor="middle" class="digit">1</text>
+      <text x="20.0" y="704" text-anchor="middle" class="digit">0</text>
+    </g>
+  </g>
+  <text x="202.0" y="53" text-anchor="middle" class="digit">:</text>
+  <g transform="translate(212, 0)" clip-path="url(#slotClip)">
+    <g style="animation: roll6 60s steps(6, end) -49s infinite;">
+      <text x="20.0" y="56" text-anchor="middle" class="digit">5</text>
+      <text x="20.0" y="128" text-anchor="middle" class="digit">4</text>
+      <text x="20.0" y="200" text-anchor="middle" class="digit">3</text>
+      <text x="20.0" y="272" text-anchor="middle" class="digit">2</text>
+      <text x="20.0" y="344" text-anchor="middle" class="digit">1</text>
+      <text x="20.0" y="416" text-anchor="middle" class="digit">0</text>
+    </g>
+  </g>
+  <g transform="translate(252, 0)" clip-path="url(#slotClip)">
+    <g style="animation: roll10 10s steps(10, end) -9s infinite;">
+      <text x="20.0" y="56" text-anchor="middle" class="digit">9</text>
+      <text x="20.0" y="128" text-anchor="middle" class="digit">8</text>
+      <text x="20.0" y="200" text-anchor="middle" class="digit">7</text>
+      <text x="20.0" y="272" text-anchor="middle" class="digit">6</text>
+      <text x="20.0" y="344" text-anchor="middle" class="digit">5</text>
+      <text x="20.0" y="416" text-anchor="middle" class="digit">4</text>
+      <text x="20.0" y="488" text-anchor="middle" class="digit">3</text>
+      <text x="20.0" y="560" text-anchor="middle" class="digit">2</text>
+      <text x="20.0" y="632" text-anchor="middle" class="digit">1</text>
+      <text x="20.0" y="704" text-anchor="middle" class="digit">0</text>
+    </g>
+  </g>
 </svg>
