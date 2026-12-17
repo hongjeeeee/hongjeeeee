@@ -1,0 +1,41 @@
+name: Update Military Timer
+
+on:
+  schedule:
+    - cron: '0 15 * * *' # 매일 KST 00:00 자동 실행
+  workflow_dispatch:     # Actions 탭에서 수동 실행 가능
+  push:
+    branches:
+      - main
+    paths:
+      - 'update_timer.py'
+
+permissions:
+  contents: write
+
+jobs:
+  update-timer:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Generate timer SVG
+        run: python update_timer.py
+
+      - name: Commit and push SVG
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add military_timer.svg
+          if git diff --staged --quiet; then
+            echo "변경 사항이 없습니다."
+          else
+            git commit -m "chore: update air force timer SVG"
+            git push
+          fi
