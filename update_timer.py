@@ -1,118 +1,124 @@
-from datetime import date, datetime, timedelta, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 # === 설정값 ===
-START_DATE = date(2026, 12, 21)  # 공군 입대일
-END_DATE = date(2028, 9, 20)     # 전역일 (21개월 기준)
+KST = timezone(timedelta(hours=9))
+# 입영 시간까지 정확히 맞추려면 (2026, 12, 21, 14, 0, 0)처럼 시/분을 수정하세요.
+TARGET_DT = datetime(2026, 12, 21, 0, 0, 0, tzinfo=KST)
 OUTPUT_PATH = Path("military_timer.svg")
 
-WEEKDAYS_KR = ["월", "화", "수", "목", "금", "토", "일"]
-KST = timezone(timedelta(hours=9))
-today = datetime.now(KST).date()
-
-total_days = (END_DATE - START_DATE).days + 1  # 640일 (입대일·전역일 포함)
-today_str = today.strftime("%Y.%m.%d")
-
-if today < START_DATE:
-    until_enlist = (START_DATE - today).days
-    until_discharge = (END_DATE - today).days
-    pct = 0.0
-    hero_text = f"입대 D-{until_enlist}"
-    badge_text = "입대 예정"
-    badge_bg = "#1e3a5f"
-    badge_fg = "#7dd3fc"
-    sub_left = f"전역까지 {until_discharge}일 · 총 복무 {total_days}일 · {today_str} 기준"
-    bar_start, bar_end = "#38bdf8", "#60a5fa"
-elif today <= END_DATE:
-    served_days = (today - START_DATE).days + 1
-    remaining_days = (END_DATE - today).days
-    pct = (served_days / total_days) * 100
-    if remaining_days == 0:
-        hero_text = "전역 D-Day"
-        badge_text = "전역일!"
-        badge_bg, badge_fg = "#064e3b", "#6ee7b7"
-        sub_left = f"복무 {served_days}일 / {total_days}일 · 오늘 전역! · {today_str} 기준"
-    else:
-        hero_text = f"D-{remaining_days}"
-        badge_text = "복무 중"
-        badge_bg, badge_fg = "#0c4a6e", "#7dd3fc"
-        sub_left = f"복무 {served_days}일 / {total_days}일 · 남은 {remaining_days}일 · {today_str} 기준"
-    bar_start, bar_end = "#38bdf8", "#818cf8"
+# === 현재 시각 및 모드 계산 ===
+now = datetime.now(KST)
+if now < TARGET_DT:
+    mode = "countdown"  # 12월 21일 전: 타이머(카운트다운)
+    total_sec = int((TARGET_DT - now).total_seconds())
 else:
-    days_since = (today - END_DATE).days
-    pct = 100.0
-    hero_text = f"전역 D+{days_since}"
-    badge_text = "전역 완료"
-    badge_bg, badge_fg = "#064e3b", "#6ee7b7"
-    sub_left = f"만기 전역 완료 · 총 {total_days}일 복무 · {today_str} 기준"
-    bar_start, bar_end = "#34d399", "#38bdf8"
+    mode = "stopwatch"  # 12월 21일 이후: 스톱워치(카운트업)
+    total_sec = int((now - TARGET_DT).total_seconds())
 
-bar_max_width = 496
-fill_width = 0 if pct == 0 else max(8, round(bar_max_width * (pct / 100.0), 1))
-bar_rect = (
-    f'<rect x="32" y="124" width="{fill_width}" height="12" rx="6" fill="url(#barGrad)" />'
-    if fill_width > 0
-    else ""
-)
+hours = total_sec // 3600
+minutes = (total_sec % 3600) // 60
+seconds = total_sec % 60
 
-end_label = f"전역일 {END_DATE.strftime('%Y.%m.%d')} ({WEEKDAYS_KR[END_DATE.weekday()]})"
-start_label = f"입대일 {START_DATE.strftime('%Y.%m.%d')} ({WEEKDAYS_KR[START_DATE.weekday()]}) · 21개월"
+# 시간 자릿수 (최소 2자리, 100시간 이상이면 3·4·5자리로 자동 확장)
+h_len = max(2, len(str(hours)))
+time_str = f"{hours:0{h_len}d}{minutes:02d}{seconds:02d}"
 
-svg = f"""<svg width="560" height="190" viewBox="0 0 560 190" xmlns="http://www.w3.org/2000/svg">
+# === 레이아웃 ===
+FONT_SIZE = 56
+SLOT_W = 40
+SLOT_H = 72
+COLON_W = 20
+PAD_X = 12
+BASELINE_Y = 56
+
+slots = []
+for idx in range(h_len):
+    power = h_len - 1 - idx
+    slots.append((time_str[idx], 10, 3600 * (10 ** power)))
+slots.append(":")
+slots.append((time_str[h_len], 6, 600))      # 분 십의 자리
+slots.append((time_str[h_len + 1], 10, 60))  # 분 일의 자리
+slots.append(":")
+slots.append((time_str[h_len + 2], 6, 10))   # 초 십의 자리
+slots.append((time_str[h_len + 3], 10, 1))   # 초 일의 자리
+
+# === SVG 조립 ===
+parts = []
+x = PAD_X
+for slot in slots:
+    if slot == ":":
+        parts.append(
+            f'  <text x="{x + COLON_W / 2:.1f}" y="{BASELINE_Y - 3}" '
+            f'text-anchor="middle" class="digit">:</text>'
+        )
+        x += COLON_W
+        continue
+
+    ch, base, unit = slot
+    period = base * unit
+
+    # 100시간(360,000초) 이하 자리만 애니메이션 적용 (긴 주기 브라우저 오차 방지)
+    if period <= 360000:
+        if mode == "countdown":
+            digits = [str(d) for d in range(base - 1, -1, -1)]
+            delay = (period - 1) - (total_sec % period)
+        else:
+            digits = [str(d) for d in range(base)]
+            delay = total_sec % period
+
+        texts = "\n".join(
+            f'      <text x="{SLOT_W / 2:.1f}" y="{BASELINE_Y + i * SLOT_H}" '
+            f'text-anchor="middle" class="digit">{d}</text>'
+            for i, d in enumerate(digits)
+        )
+        parts.append(
+            f'  <g transform="translate({x}, 0)" clip-path="url(#slotClip)">\n'
+            f'    <g style="animation: roll{base} {period}s steps({base}, end) -{delay}s infinite;">\n'
+            f'{texts}\n'
+            f'    </g>\n'
+            f'  </g>'
+        )
+    else:
+        parts.append(
+            f'  <text x="{x + SLOT_W / 2:.1f}" y="{BASELINE_Y}" '
+            f'text-anchor="middle" class="digit">{ch}</text>'
+        )
+    x += SLOT_W
+
+width = x + PAD_X
+height = SLOT_H
+body = "\n".join(parts)
+
+svg = f"""<svg width="{width}" height="{height}" viewBox="0 0 {width} {height}" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0b192c" />
-      <stop offset="100%" stop-color="#112a4d" />
-    </linearGradient>
-    <linearGradient id="barGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="{bar_start}" />
-      <stop offset="100%" stop-color="{bar_end}" />
-    </linearGradient>
+    <clipPath id="slotClip">
+      <rect x="0" y="0" width="{SLOT_W}" height="{SLOT_H}" />
+    </clipPath>
   </defs>
-
-  <rect x="1" y="1" width="558" height="188" rx="16" fill="url(#bgGrad)" stroke="#1e3a5f" stroke-width="2" />
-
-  <!-- 헤더 -->
-  <path d="M32 32 L50 26 L44 41 L40 35 Z" fill="#38bdf8" />
-  <text x="60" y="38" fill="#94a3b8" font-size="14" font-weight="600"
-        font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif">
-    ROKAF · 공군 전역일 타이머
-  </text>
-
-  <rect x="448" y="20" width="80" height="26" rx="13" fill="{badge_bg}" />
-  <text x="488" y="37" fill="{badge_fg}" font-size="12" font-weight="600" text-anchor="middle"
-        font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif">
-    {badge_text}
-  </text>
-
-  <!-- 메인 D-Day & 날짜 -->
-  <text x="32" y="96" fill="#f8fafc" font-size="40" font-weight="800"
-        font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif">
-    {hero_text}
-  </text>
-
-  <text x="528" y="76" fill="#e2e8f0" font-size="15" font-weight="700" text-anchor="end"
-        font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif">
-    {end_label}
-  </text>
-  <text x="528" y="97" fill="#94a3b8" font-size="12" text-anchor="end"
-        font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif">
-    {start_label}
-  </text>
-
-  <!-- 복무율 프로그레스 바 -->
-  <rect x="32" y="124" width="{bar_max_width}" height="12" rx="6" fill="#1e293b" />
-  {bar_rect}
-
-  <!-- 하단 정보 -->
-  <text x="32" y="162" fill="#cbd5e1" font-size="12"
-        font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif">
-    {sub_left}
-  </text>
-  <text x="528" y="162" fill="#38bdf8" font-size="13" font-weight="700" text-anchor="end"
-        font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif">
-    {pct:.2f}%
-  </text>
+  <style>
+    .digit {{
+      font-family: ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Monaco, Consolas, monospace;
+      font-size: {FONT_SIZE}px;
+      font-weight: 700;
+      fill: #1f2328;
+      user-select: none;
+    }}
+    @media (prefers-color-scheme: dark) {{
+      .digit {{
+        fill: #e6edf3;
+      }}
+    }}
+    @keyframes roll10 {{
+      from {{ transform: translateY(0px); }}
+      to {{ transform: translateY(-{10 * SLOT_H}px); }}
+    }}
+    @keyframes roll6 {{
+      from {{ transform: translateY(0px); }}
+      to {{ transform: translateY(-{6 * SLOT_H}px); }}
+    }}
+  </style>
+{body}
 </svg>
 """
 
