@@ -1,1 +1,3 @@
-안녕하세요[성홍제](https://hongjeeee.notion.site/portfolio)입니다잘부탁드립니다
+<div align="center">
+  <img src="./military_timer.svg" alt="공군 전역일 타이머" />
+</div>
