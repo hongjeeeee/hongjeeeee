@@ -27,7 +27,7 @@
     }
   </style>
   <g transform="translate(12, 0)" clip-path="url(#slotClip)">
-    <g style="animation: roll10 360000s steps(10, end) -116888s infinite;">
+    <g style="animation: roll10 360000s steps(10, end) -202959s infinite;">
       <text x="20.0" y="56" text-anchor="middle" class="digit">9</text>
       <text x="20.0" y="128" text-anchor="middle" class="digit">8</text>
       <text x="20.0" y="200" text-anchor="middle" class="digit">7</text>
@@ -41,7 +41,7 @@
     </g>
   </g>
   <g transform="translate(52, 0)" clip-path="url(#slotClip)">
-    <g style="animation: roll10 36000s steps(10, end) -8888s infinite;">
+    <g style="animation: roll10 36000s steps(10, end) -22959s infinite;">
       <text x="20.0" y="56" text-anchor="middle" class="digit">9</text>
       <text x="20.0" y="128" text-anchor="middle" class="digit">8</text>
       <text x="20.0" y="200" text-anchor="middle" class="digit">7</text>
@@ -56,7 +56,7 @@
   </g>
   <text x="102.0" y="53" text-anchor="middle" class="digit">:</text>
   <g transform="translate(112, 0)" clip-path="url(#slotClip)">
-    <g style="animation: roll6 3600s steps(6, end) -1688s infinite;">
+    <g style="animation: roll6 3600s steps(6, end) -1359s infinite;">
       <text x="20.0" y="56" text-anchor="middle" class="digit">5</text>
       <text x="20.0" y="128" text-anchor="middle" class="digit">4</text>
       <text x="20.0" y="200" text-anchor="middle" class="digit">3</text>
@@ -66,7 +66,7 @@
     </g>
   </g>
   <g transform="translate(152, 0)" clip-path="url(#slotClip)">
-    <g style="animation: roll10 600s steps(10, end) -488s infinite;">
+    <g style="animation: roll10 600s steps(10, end) -159s infinite;">
       <text x="20.0" y="56" text-anchor="middle" class="digit">9</text>
       <text x="20.0" y="128" text-anchor="middle" class="digit">8</text>
       <text x="20.0" y="200" text-anchor="middle" class="digit">7</text>
@@ -81,7 +81,7 @@
   </g>
   <text x="202.0" y="53" text-anchor="middle" class="digit">:</text>
   <g transform="translate(212, 0)" clip-path="url(#slotClip)">
-    <g style="animation: roll6 60s steps(6, end) -8s infinite;">
+    <g style="animation: roll6 60s steps(6, end) -39s infinite;">
       <text x="20.0" y="56" text-anchor="middle" class="digit">5</text>
       <text x="20.0" y="128" text-anchor="middle" class="digit">4</text>
       <text x="20.0" y="200" text-anchor="middle" class="digit">3</text>
@@ -91,7 +91,7 @@
     </g>
   </g>
   <g transform="translate(252, 0)" clip-path="url(#slotClip)">
-    <g style="animation: roll10 10s steps(10, end) -8s infinite;">
+    <g style="animation: roll10 10s steps(10, end) -9s infinite;">
       <text x="20.0" y="56" text-anchor="middle" class="digit">9</text>
       <text x="20.0" y="128" text-anchor="middle" class="digit">8</text>
       <text x="20.0" y="200" text-anchor="middle" class="digit">7</text>
